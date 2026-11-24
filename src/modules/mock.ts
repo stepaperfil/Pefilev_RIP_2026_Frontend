@@ -1,6 +1,6 @@
 import type { LifeCycleStage } from './lifeCycleStagesApi'
 
-const MOCK = '/mock'
+const MOCK = import.meta.env.BASE_URL + 'mock'
 
 export const LIFE_CYCLE_STAGES_MOCK: LifeCycleStage[] = [
   {

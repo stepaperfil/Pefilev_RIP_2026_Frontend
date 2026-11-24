@@ -21,8 +21,8 @@ export interface LifeCycleStageTile {
   is_mine: number
 }
 
-export const DEFAULT_IMAGE = '/default-life-cycle-stage.jpg'
-export const DEFAULT_VIDEO = '/default-life-cycle-stage.mp4'
+export const DEFAULT_IMAGE = import.meta.env.BASE_URL + 'default-life-cycle-stage.jpg'
+export const DEFAULT_VIDEO = import.meta.env.BASE_URL + 'default-life-cycle-stage.mp4'
 
 const byPosition = (a: LifeCycleStage, b: LifeCycleStage) =>
   (a.stage_position ?? 0) - (b.stage_position ?? 0) || a.id - b.id

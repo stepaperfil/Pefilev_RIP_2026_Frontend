@@ -1,4 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
+import { pagesDemo } from './buildMode'
 import { Api } from '../api/Api'
 import type { RootState } from '../store'
 import { authorization, describeError, hasStatus, mediaUrl, serviceUnavailable } from './http'
@@ -8,6 +9,7 @@ const api = new Api({ baseURL: window.location.origin, timeout: 6000 }).api
 const stageThunk = createAsyncThunk.withTypes<{ state: RootState; rejectValue: string }>()
 
 export const loadLifeCycleStages = stageThunk('lifeCycleStages/list', async (price: number | undefined, thunk) => {
+  if (pagesDemo) return getLifeCycleStages(price)
   const { token } = thunk.getState().session
   try {
     const stages = await api.listLifeCycleStages({ max_price_per_unit: price }, {
@@ -42,6 +44,7 @@ const toFeedStage = (stage: Awaited<ReturnType<typeof api.getLifeCycleStageFeed>
 export const loadLifeCycleStageFeed = stageThunk(
   'lifeCycleStages/feed',
   async ({ id, next }: { id?: number; next?: boolean }, thunk) => {
+    if (pagesDemo) return getLifeCycleStageFeed(id, next)
     const { token } = thunk.getState().session
     try {
       return toFeedStage(await api.getLifeCycleStageFeed({ id, next: next ? 'true' : undefined }, {

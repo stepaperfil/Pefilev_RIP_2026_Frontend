@@ -1,10 +1,11 @@
 import { Nav, Navbar } from 'react-bootstrap'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { pagesDemo } from '../../modules/buildMode'
 import { ROUTES, ROUTE_LABELS, type RouteKey } from '../../Routes'
 import { authorization, describeError, hasStatus, http, tokenKey } from '../../modules/http'
 import { selectBusy, setAuthBusy, setToken, useAppDispatch, useAppSelector } from '../../store'
 
-const items: RouteKey[] = ['FEED', 'ADD', 'TILES', 'LOGIN']
+const items: RouteKey[] = pagesDemo ? ['FEED', 'TILES'] : ['FEED', 'ADD', 'TILES', 'LOGIN']
 
 export function TabBar({ onError }: { onError: (message: string) => void }) {
   const location = useLocation()

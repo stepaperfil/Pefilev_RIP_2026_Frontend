@@ -8,7 +8,12 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "generate-api": "node scripts/generate-api.mjs"
+    "generate-api": "node scripts/generate-api.mjs",
+    "build:pages": "tsc -b && vite build --mode pages",
+    "dev:lan": "vite --mode lan",
+    "preview:lan": "vite preview --mode lan",
+    "predeploy": "npm run build:pages",
+    "deploy": "gh-pages -d dist-pages -b gh-pages --nojekyll"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.14.0",
