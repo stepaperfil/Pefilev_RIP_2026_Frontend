@@ -16,6 +16,15 @@
     grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min-width)), 1fr));
 }
 
+.tile.card { min-width: 0; }
+.tile-body { padding: clamp(12px, 1.5vw, 20px); }
+.tile-title {
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
+    height: auto;
+    min-height: 2.6em;
+}
+.tile-price { font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem); }
+.tile-caption { font-size: 0.8rem; }
 .tile-price-block { min-width: 0; }
 .tile-price { overflow-wrap: anywhere; }
 
@@ -51,8 +60,6 @@
 
 @media (min-width: 640px) {
     .tiles { gap: 16px; }
-    .tile-title { font-size: 15px; height: 40px; }
-    .tile-price { font-size: 16px; }
     .draft-media { max-height: 320px; }
 }
 
