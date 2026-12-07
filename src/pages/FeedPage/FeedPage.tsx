@@ -88,26 +88,28 @@ function FeedStage({ id }: { id?: string }) {
           </Button>
         </div>
 
-        <h1 className="feed-title">{stage.title}</h1>
+        <div className="feed-details">
+          <h1 className="feed-title">{stage.title}</h1>
 
-        <div className="feed-params">
-          <div className="feed-param">
-            <span className="feed-param-label">ЦЕНА ЗА ЕДИНИЦУ</span>
-            <span className="feed-param-value">{formatPrice(stage.price_per_unit)}</span>
+          <div className="feed-params">
+            <div className="feed-param">
+              <span className="feed-param-label">ЦЕНА ЗА ЕДИНИЦУ</span>
+              <span className="feed-param-value">{formatPrice(stage.price_per_unit)}</span>
+            </div>
+            <div className="feed-param">
+              <span className="feed-param-label">ПОРЯДКОВЫЙ НОМЕР</span>
+              <span className="feed-param-value">{stage.stage_position}</span>
+            </div>
           </div>
-          <div className="feed-param">
-            <span className="feed-param-label">ПОРЯДКОВЫЙ НОМЕР</span>
-            <span className="feed-param-value">{stage.stage_position}</span>
-          </div>
-        </div>
 
-        <div className="feed-description">
-          <input type="checkbox" id="desc-toggle" className="feed-description-toggle-input" />
-          <p className="feed-description-text">{stage.description}</p>
-          <label htmlFor="desc-toggle" className="feed-description-toggle">
-            <span className="label-more">Подробнее</span>
-            <span className="label-less">Скрыть</span>
-          </label>
+          <div className="feed-description">
+            <input type="checkbox" id="desc-toggle" className="feed-description-toggle-input" />
+            <p className="feed-description-text">{stage.description}</p>
+            <label htmlFor="desc-toggle" className="feed-description-toggle">
+              <span className="label-more">Подробнее</span>
+              <span className="label-less">Скрыть</span>
+            </label>
+          </div>
         </div>
       </div>
     </div>

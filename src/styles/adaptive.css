@@ -23,10 +23,12 @@
     height: auto;
     min-height: 2.6em;
 }
-.tile-price { font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem); }
+.tile-price {
+    font-size: clamp(1rem, 0.95rem + 0.4vw, 1.2rem);
+    overflow-wrap: anywhere;
+}
 .tile-caption { font-size: 0.8rem; }
 .tile-price-block { min-width: 0; }
-.tile-price { overflow-wrap: anywhere; }
 
 .feed {
     width: min(100%, 640px);
@@ -34,14 +36,26 @@
 }
 
 .feed-overlay {
-    padding-right: 62px;
+    padding-right: clamp(56px, 12vw, 72px);
     padding-bottom: 12px;
+}
+
+.feed-details {
+    min-height: 0;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.feed-title {
+    font-size: clamp(1.25rem, 1.05rem + 0.85vw, 1.75rem);
+    overflow-wrap: anywhere;
 }
 
 .feed-likes {
     bottom: max(12px, 27%);
-    right: 16px;
+    right: clamp(10px, 2.5vw, 20px);
 }
 
 .feed-params {
@@ -55,6 +69,7 @@
 }
 
 @media (max-width: 359px) {
+    .tabbar .nav-link { font-size: 0.75rem; }
     .draft-params { grid-template-columns: 1fr; }
 }
 

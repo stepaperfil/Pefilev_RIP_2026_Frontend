@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { relative, resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite'
@@ -34,6 +34,9 @@ const proxy: Record<string, ProxyOptions> = {
     target: 'http://127.0.0.1:8080',
     proxyTimeout: 30000,
     configure(proxyServer) {
+      proxyServer.on('proxyRes', (response) => {
+        response.headers['cache-control'] = 'no-store'
+      })
       proxyServer.on('error', (_error, _request, response) => {
         if ('writeHead' in response && !response.headersSent) {
           response.writeHead(502, { 'Content-Type': 'application/json' })
@@ -45,11 +48,16 @@ const proxy: Record<string, ProxyOptions> = {
   '/tco-assets/': { target: 'http://127.0.0.1:9000', changeOrigin: true },
 }
 
-export default defineConfig(({ mode, command }) => {
-  const lan = mode === 'lan' && command === 'serve'
+export default defineConfig(({ mode }) => {
+  const lan = mode === 'lan'
+  const key = new URL('./.certs/key.pem', import.meta.url)
+  const cert = new URL('./.certs/cert.pem', import.meta.url)
+  if (lan && (!existsSync(key) || !existsSync(cert))) {
+    throw new Error('Создайте сертификат: npm run cert:lan -- <IPv4 ноутбука>')
+  }
   const https = lan ? {
-    key: readFileSync(new URL('./.certs/key.pem', import.meta.url)),
-    cert: readFileSync(new URL('./.certs/cert.pem', import.meta.url)),
+    key: readFileSync(key),
+    cert: readFileSync(cert),
   } : undefined
   const host = lan ? (process.env.TCO_LAN_HOST || '0.0.0.0') : '127.0.0.1'
   const pages = mode === 'pages'
