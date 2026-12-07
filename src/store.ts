@@ -16,19 +16,29 @@ const session = createSlice({
 
 const stages = createSlice({
   name: 'lifeCycleStages',
-  initialState: { maxPrice: '', appliedPrice: '', pending: 0 },
+  initialState: { maxPrice: '', appliedPrice: '', pending: 0, page: 1, totalPages: 0 },
   reducers: {
     setMaxPrice(state, action: PayloadAction<string>) {
       state.maxPrice = action.payload
     },
     applyPrice(state) {
       state.appliedPrice = state.maxPrice
+      state.page = 1
+      state.totalPages = 0
+    },
+    setPage(state, action: PayloadAction<number>) {
+      state.page = action.payload
+    },
+    setTotalPages(state, action: PayloadAction<number>) {
+      state.totalPages = action.payload
     },
   },
   extraReducers: (builder) => builder
     .addCase(session.actions.setToken, (state) => {
       state.maxPrice = ''
       state.appliedPrice = ''
+      state.page = 1
+      state.totalPages = 0
     })
     .addMatcher((action) => isPending(action) && action.type.startsWith('lifeCycleStages/'), (state) => {
       state.pending += 1
@@ -40,7 +50,7 @@ const stages = createSlice({
 })
 
 export const { setToken, setAuthBusy } = session.actions
-export const { setMaxPrice, applyPrice } = stages.actions
+export const { setMaxPrice, applyPrice, setPage, setTotalPages } = stages.actions
 export const store = configureStore({
   reducer: { session: session.reducer, lifeCycleStages: stages.reducer },
 })

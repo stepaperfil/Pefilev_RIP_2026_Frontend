@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { generateApi } from 'swagger-typescript-api'
 
-const defaultSpec = new URL('../../../Лр4/tco-backend/docs/swagger.json', import.meta.url)
+const defaultSpec = new URL('../../tco-backend/docs/swagger.json', import.meta.url)
 const source = process.argv[2] ?? defaultSpec
 const spec = JSON.parse(await readFile(source, 'utf8'))
 

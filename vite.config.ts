@@ -31,7 +31,8 @@ function offlineWorker(): Plugin {
 
 const proxy: Record<string, ProxyOptions> = {
   '^/api(?:/|$)': {
-    target: 'http://127.0.0.1:8080',
+    target: 'http://127.0.0.1:8082',
+    xfwd: true,
     proxyTimeout: 30000,
     configure(proxyServer) {
       proxyServer.on('proxyRes', (response) => {

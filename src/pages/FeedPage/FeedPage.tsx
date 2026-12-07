@@ -48,7 +48,8 @@ function FeedStage({ id }: { id?: string }) {
     if (!stage) return
     setError('')
     try {
-      setStage(await dispatch(likeLifeCycleStage({ id: stage.id, like: stage.is_liked ? 0 : 1 })).unwrap())
+      const updated = await dispatch(likeLifeCycleStage({ id: stage.id, like: stage.is_liked ? 0 : 1 })).unwrap()
+      setStage({ ...updated, feed_position: stage.feed_position })
     } catch (error) {
       setError(String(error))
     }
@@ -92,6 +93,12 @@ function FeedStage({ id }: { id?: string }) {
           <h1 className="feed-title">{stage.title}</h1>
 
           <div className="feed-params">
+            {stage.feed_position !== undefined && (
+              <div className="feed-param">
+                <span className="feed-param-label">МЕСТО В ЛЕНТЕ</span>
+                <span className="feed-param-value">{stage.feed_position}</span>
+              </div>
+            )}
             <div className="feed-param">
               <span className="feed-param-label">ЦЕНА ЗА ЕДИНИЦУ</span>
               <span className="feed-param-value">{formatPrice(stage.price_per_unit)}</span>

@@ -29,6 +29,7 @@ export interface SerializerLifeCycleStage {
 
 export interface SerializerLifeCycleStageFeedItem {
   description?: string;
+  feed_position?: number;
   id?: number;
   image_url?: string;
   is_liked?: number;
@@ -46,6 +47,13 @@ export interface SerializerLifeCycleStageListItem {
   likes_count?: number;
   price_per_unit?: number;
   title?: string;
+}
+
+export interface SerializerLifeCycleStagePage {
+  data?: SerializerLifeCycleStageListItem[];
+  limit?: number;
+  page?: number;
+  total?: number;
 }
 
 export interface SerializerLikeLifeCycleStageRequest {
@@ -345,10 +353,14 @@ export class Api<
       query?: {
         /** Максимальная цена за единицу */
         max_price_per_unit?: number;
+        /** Номер страницы (по умолчанию 1) */
+        page?: number;
+        /** От 1 до 100 этапов на страницу (по умолчанию 24) */
+        limit?: number;
       },
       params: RequestParams = {},
     ) =>
-      this.request<SerializerLifeCycleStageListItem[], void>({
+      this.request<SerializerLifeCycleStagePage, void>({
         path: `/api/life_cycle_stages`,
         method: "GET",
         query: query,
@@ -411,7 +423,7 @@ export class Api<
       }),
 
     /**
-     * @description Без id - первый этап ленты, с id - этот этап, с id и next=true - следующий за ним. Доступно гостю.
+     * @description Без id - первый этап ленты сессии, с id - этот этап, с id и next=true - следующий этап из Redis. Доступно гостю.
      *
      * @tags life_cycle_stages
      * @name GetLifeCycleStageFeed

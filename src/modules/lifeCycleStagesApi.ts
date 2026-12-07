@@ -10,6 +10,7 @@ export interface LifeCycleStage {
   stage_position: number | null
   likes_count: number
   is_liked: number
+  feed_position?: number
 }
 
 export interface LifeCycleStageTile {

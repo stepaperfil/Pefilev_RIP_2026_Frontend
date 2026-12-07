@@ -7,15 +7,22 @@ import { getLifeCycleStageFeed, getLifeCycleStages } from './lifeCycleStagesApi'
 
 const api = new Api({ baseURL: window.location.origin, timeout: 6000 }).api
 const stageThunk = createAsyncThunk.withTypes<{ state: RootState; rejectValue: string }>()
+const pageSize = 24
 
-export const loadLifeCycleStages = stageThunk('lifeCycleStages/list', async (price: number | undefined, thunk) => {
-  if (pagesDemo) return getLifeCycleStages(price)
-  const { token } = thunk.getState().session
+export const loadLifeCycleStages = stageThunk('lifeCycleStages/list', async (_, thunk) => {
+  const { session: { token }, lifeCycleStages: { appliedPrice, page } } = thunk.getState()
+  const price = appliedPrice === '' ? undefined : Number(appliedPrice)
+  const mockPage = async () => {
+    const stages = await getLifeCycleStages(price)
+    const offset = (page - 1) * pageSize
+    return { data: stages.slice(offset, offset + pageSize), totalPages: Math.ceil(stages.length / pageSize) }
+  }
+  if (pagesDemo) return mockPage()
   try {
-    const stages = await api.listLifeCycleStages({ max_price_per_unit: price }, {
+    const stages = await api.listLifeCycleStages({ max_price_per_unit: price, page, limit: pageSize }, {
       headers: authorization(token), signal: thunk.signal,
     })
-    return stages.map((stage) => ({
+    const data = (stages.data ?? []).map((stage) => ({
       id: stage.id!,
       title: stage.title ?? '',
       image_url: mediaUrl(stage.image_url),
@@ -23,8 +30,9 @@ export const loadLifeCycleStages = stageThunk('lifeCycleStages/list', async (pri
       likes_count: stage.likes_count ?? 0,
       is_mine: stage.is_mine ?? 0,
     }))
+    return { data, totalPages: Math.ceil((stages.total ?? 0) / (stages.limit ?? pageSize)) }
   } catch (error) {
-    if (!token && !thunk.signal.aborted && serviceUnavailable(error)) return getLifeCycleStages(price)
+    if (!token && !thunk.signal.aborted && serviceUnavailable(error)) return mockPage()
     return thunk.rejectWithValue(describeError(error))
   }
 })
@@ -39,6 +47,7 @@ const toFeedStage = (stage: Awaited<ReturnType<typeof api.getLifeCycleStageFeed>
   stage_position: stage.stage_position ?? null,
   likes_count: stage.likes_count ?? 0,
   is_liked: stage.is_liked ?? 0,
+  feed_position: stage.feed_position,
 })
 
 export const loadLifeCycleStageFeed = stageThunk(

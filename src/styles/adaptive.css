@@ -30,6 +30,18 @@
 .tile-caption { font-size: 0.8rem; }
 .tile-price-block { min-width: 0; }
 
+.stage-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 8px 16px 20px;
+    font-weight: 700;
+}
+
+.stage-pagination .btn-group { gap: 4px; }
+
 .feed {
     width: min(100%, 640px);
     margin-inline: auto;
