@@ -42,4 +42,5 @@ try {
 }
 
 console.log(`Адрес для телефона: https://${ip}:3000`)
-console.log('Публичный сертификат для импорта в доверенные: .certs/ca.pem')
+openssl('x509', '-in', 'ca.pem', '-outform', 'DER', '-out', 'tco-lan-ca.cer')
+console.log('Публичный сертификат для импорта в доверенные: .certs/tco-lan-ca.cer')
