@@ -93,3 +93,19 @@
 @media (min-width: 960px) {
     .tiles { gap: 20px; }
 }
+
+@media (max-width: 480px) {
+    .stage-pagination {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        padding-inline: 0;
+        gap: 6px;
+        text-align: center;
+        font-size: 0.875rem;
+    }
+
+    .stage-pagination .btn-icon {
+        width: clamp(32px, 9vw, 42px);
+        padding-inline: 0;
+    }
+}
