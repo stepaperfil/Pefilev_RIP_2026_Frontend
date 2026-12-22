@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.app.json","include":["*.ts","*.tsx","../src/components/PriceFilter/PriceFilter.tsx"],"compilerOptions":{"types":["node","vite/client"],"noEmit":true,"strict":true,"incremental":true,"tsBuildInfoFile":"../node_modules/.tmp/guest.tsbuildinfo"}}

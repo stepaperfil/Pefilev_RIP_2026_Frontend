@@ -93,7 +93,7 @@ export const createLifeCycleStage = stageThunk(
 
 export const publishLifeCycleStage = stageThunk(
   'lifeCycleStages/publish',
-  async ({ id, ...data }: { id: number; description: string; price_per_unit: number; stage_position: number }, thunk) => {
+  async ({ id, ...data }: { id: number; description_en: string; description: string; price_per_unit: number; stage_position: number }, thunk) => {
     try {
       return await api.publishLifeCycleStage(id, data, {
         headers: authorization(thunk.getState().session.token), signal: thunk.signal,

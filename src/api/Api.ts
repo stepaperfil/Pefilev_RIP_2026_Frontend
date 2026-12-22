@@ -19,6 +19,7 @@ export interface SerializerEngineer {
 export interface SerializerLifeCycleStage {
   creator_id?: number;
   description?: string;
+  description_en?: string;
   id?: number;
   image_url?: string;
   price_per_unit?: number;
@@ -29,6 +30,7 @@ export interface SerializerLifeCycleStage {
 
 export interface SerializerLifeCycleStageFeedItem {
   description?: string;
+  description_en?: string;
   feed_position?: number;
   id?: number;
   image_url?: string;
@@ -41,6 +43,7 @@ export interface SerializerLifeCycleStageFeedItem {
 }
 
 export interface SerializerLifeCycleStageListItem {
+  description_en?: string;
   id?: number;
   image_url?: string;
   is_mine?: number;
@@ -73,6 +76,11 @@ export interface SerializerLoginEngineerResponse {
 
 export interface SerializerPublishLifeCycleStageRequest {
   description: string;
+  /**
+   * @minLength 50
+   * @maxLength 100
+   */
+  description_en: string;
   /** @min 0 */
   price_per_unit: number;
   /** @min 1 */
@@ -353,6 +361,8 @@ export class Api<
       query?: {
         /** Максимальная цена за единицу */
         max_price_per_unit?: number;
+        /** Одна карточка на уникальное английское описание */
+        clip?: boolean;
         /** Номер страницы (по умолчанию 1) */
         page?: number;
         /** От 1 до 100 этапов на страницу (по умолчанию 24) */

@@ -14,10 +14,15 @@
     "dev:lan": "vite --mode lan",
     "preview:lan": "vite preview --mode lan",
     "predeploy": "npm run build:pages",
-    "deploy": "gh-pages -d dist-pages -b gh-pages --nojekyll"
+    "deploy": "gh-pages -d dist-pages -b gh-pages --nojekyll",
+    "build:guest": "tsc -p guest && vite build --config guest/vite.config.ts",
+    "dev:guest": "vite --config guest/vite.config.ts",
+    "tauri": "tauri"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
     "@reduxjs/toolkit": "^2.14.0",
+    "@tauri-apps/api": "^2.13.0",
     "axios": "^1.21.0",
     "bootstrap": "^5.3.8",
     "react": "^19.3.1",
@@ -27,6 +32,7 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

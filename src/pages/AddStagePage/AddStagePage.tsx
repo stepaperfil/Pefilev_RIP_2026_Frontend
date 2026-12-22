@@ -38,6 +38,7 @@ function AddStageForm() {
         await dispatch(publishLifeCycleStage({
           id: draft.id,
           description: String(data.get('description')).trim(),
+          description_en: String(data.get('description_en')).trim(),
           price_per_unit: Number(data.get('price_per_unit')),
           stage_position: Number(data.get('stage_position')),
         })).unwrap()
@@ -75,6 +76,10 @@ function AddStageForm() {
             <Form.Group className="mb-3" controlId="stage-description">
               <Form.Label>Краткое описание</Form.Label>
               <Form.Control as="textarea" name="description" rows={3} defaultValue={draft.description} required />
+            </Form.Group>
+            <Form.Group className="mb-3" controlId="stage-english">
+              <Form.Label>Описание для поиска по фото на английском (50–100 символов)</Form.Label>
+              <Form.Control name="description_en" required minLength={50} maxLength={100} pattern="[ -~]{50,100}" />
             </Form.Group>
             <h3 className="draft-section-title">Параметры этапа</h3>
             <div className="draft-params">

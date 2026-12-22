@@ -25,3 +25,8 @@ dist-ssr
 
 dist-pages/
 .certs/
+
+dist-guest/
+src-tauri/target/
+src-tauri/gen/
+guest/static/ort-*
