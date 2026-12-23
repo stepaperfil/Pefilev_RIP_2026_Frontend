@@ -7,7 +7,7 @@ import { getLifeCycleStageFeed, getLifeCycleStages } from './lifeCycleStagesApi'
 
 const api = new Api({ baseURL: window.location.origin, timeout: 6000 }).api
 const stageThunk = createAsyncThunk.withTypes<{ state: RootState; rejectValue: string }>()
-const pageSize = 24
+const pageSize = pagesDemo ? 3 : 24
 
 export const loadLifeCycleStages = stageThunk('lifeCycleStages/list', async (_, thunk) => {
   const { session: { token }, lifeCycleStages: { appliedPrice, page } } = thunk.getState()
