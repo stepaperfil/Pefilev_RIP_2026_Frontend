@@ -1,5 +1,5 @@
-const CACHE_VERSION = "bb553a99ca981130"
-const PRECACHE = ["assets/index-CRfZkJbg.js","assets/index-CyyqKz_o.css","default-life-cycle-stage.jpg","default-life-cycle-stage.mp4","icons/tco-192.png","icons/tco-512.png","index.html","logo.png","manifest.webmanifest","mock/commissioning.jpg","mock/commissioning.mp4","mock/disposal.jpg","mock/disposal.mp4","mock/maintenance-1.jpg","mock/maintenance.mp4","mock/purchase-dmu50.jpg","mock/purchase-dmu50.mp4","mock/retrofit.jpg","mock/retrofit.mp4"]
+const CACHE_VERSION = "2a2c9f8bbbcd084f"
+const PRECACHE = ["assets/index-CI2Y2Q_m.js","assets/index-DYoEjX7G.css","default-life-cycle-stage.jpg","default-life-cycle-stage.mp4","icons/tco-192.png","icons/tco-512.png","index.html","logo.png","manifest.webmanifest","mock/commissioning.jpg","mock/commissioning.mp4","mock/disposal.jpg","mock/disposal.mp4","mock/maintenance-1.jpg","mock/maintenance.mp4","mock/purchase-dmu50.jpg","mock/purchase-dmu50.mp4","mock/retrofit.jpg","mock/retrofit.mp4"]
 /* global CACHE_VERSION, PRECACHE */
 const scope = self.registration.scope
 const prefix = `tco-static:${scope}:`
